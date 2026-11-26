@@ -1,36 +1,93 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Wanderlust Explorer
 
-## Getting Started
+Wanderlust Explorer es un MVP de travel-tech para descubrir, buscar y guardar experiencias únicas alrededor del mundo. Permite combinar búsqueda y filtros, compartir resultados mediante la URL y gestionar favoritos durante la navegación entre páginas.
 
-First, run the development server:
+## Objetivos
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- Construir una interfaz editorial responsive con Next.js y React.
+- Explorar exactamente 100 experiencias locales.
+- Sincronizar búsqueda y filtros con query parameters.
+- Compartir un estado sencillo de favoritos entre rutas.
+- Aplicar una arquitectura clara basada en componentes y hooks.
+
+## Funcionalidades principales
+
+- Hero de bienvenida y navegación hacia el explorador.
+- Cuadrícula de experiencias con imágenes, categoría, destino y valoración.
+- Búsqueda por título con regex case-insensitive y coincidencia parcial.
+- Filtros combinables por las cinco categorías y por destino.
+- Estado compartible mediante `search`, `category` y `destination`.
+- Página de detalle por ID.
+- Corazones para agregar y quitar favoritos.
+- Página de favoritos y perfil con contador actualizado.
+- Navbar compartida con enlace activo.
+
+## Tecnologías
+
+- Next.js 16 con App Router
+- React 19
+- TypeScript
+- Tailwind CSS 4
+- ESLint
+
+## Estructura del proyecto
+
+```text
+src/
+├── app/
+│   ├── experiences/
+│   │   └── [id]/page.tsx
+│   ├── favorites/page.tsx
+│   ├── profile/page.tsx
+│   ├── layout.tsx
+│   └── page.tsx
+├── components/
+├── data/
+│   └── experiences.ts
+└── hooks/
+specs/wanderlust/
+context.md
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Instalación y ejecución
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Abrir `http://localhost:3000` en el navegador.
 
-## Learn More
+Validaciones disponibles:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run lint
+npx tsc --noEmit
+npm run build
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Rutas
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `/`: página de inicio y hero.
+- `/experiences`: explorador con búsqueda y filtros compartibles.
+- `/experiences/[id]`: detalle de una experiencia.
+- `/favorites`: experiencias marcadas como favoritas.
+- `/profile`: perfil simulado y resumen de favoritos.
 
-## Deploy on Vercel
+Ejemplo de URL prefiltrada:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```text
+/experiences?search=vela&category=adventure&destination=Croatia
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Design References
+
+1. [Airbnb Experiences](https://www.airbnb.com/) — aporta la inspiración para tarjetas fotográficas, distribución visual y experiencia de favoritos.
+2. [GetYourGuide](https://www.getyourguide.com/) — aporta la referencia para búsqueda, filtros, exploración y jerarquía de información en detalle.
+3. [Welcome Beyond](https://www.welcomebeyond.com/) — aporta una estética editorial premium, tipográfica y de viajes de mayor cuidado visual.
+
+La dirección final combina fotografía protagonista, una interfaz limpia y una paleta premium basada en verde bosque, arena, terracota y carbón.
+
+## Imágenes de experiencias
+
+Las fotografías se resuelven desde la capa de presentación sin modificar el dataset obligatorio. Los activos locales se encuentran en `public/experiences/` y se seleccionan según categoría, actividad y destino. Tarjetas y páginas de detalle utilizan el mismo resolutor para mantener una imagen coherente en ambas vistas. Las fotografías proceden de Unsplash y se sirven localmente en formato JPEG.
